@@ -1,0 +1,9 @@
+flask
+flask-cors
+python-dotenv
+httpx
+pymysql
+numpy
+# Optional but recommended for semantic search:
+# faiss-cpu
+# sentence-transformers

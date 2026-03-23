@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnPath AI - Professional SaaS UI v2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafbfc;
+      --glass: rgba(255,255,255,0.8);
+      --border: #e5e7eb;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --primary: #3b82f6;
+      --primary-light: #dbeafe;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius: 16px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overscroll-behavior: none;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-subtitle {
+      font-size: clamp(1.125rem, 3vw, 1.5rem);
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+      max-width: 600px;
+    }
+    .cta-button {
+      background: white;
+      color: var(--primary);
+      padding: 1.25rem 3rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      border: none;
+      box-shadow: var(--shadow), 0 20px 40px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      letter-spacing: 0.025em;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-button:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow), 0 30px 60px rgba(0,0,0,0.15);
+    }
+
+    /* Layout */
+    .app-layout {
+      display: flex;
+      min-height: calc(100vh - 5rem);
+      margin-top: 5rem;
+    }
+    .sidebar {
+      width: 260px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: fixed;
+      top: 5rem;
+      bottom: 0;
+      left: 0;
+      z-index: 10;
+      overflow-y: auto;
+      padding-bottom: 2rem;
+    }
+    .logo-section {
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--primary-light);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    .logo-text h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(135deg, var(--primary), #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo-tag { 
+      font-size: 0.75rem;
+      opacity: 0.7;
+      font-weight: 500;
+    }
+    .nav-section {
+      padding: 0 1.5rem;
+    }
+    .section-header {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 1rem 0 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0.75rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease-out;
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
+      background: rgba(255,255,255,0.7);
+      border-color: rgba(59,130,246,0.2);
+      transform: translateX(4px);
+    }
+    .nav-link.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .nav-icon { font-size: 1.25rem; opacity: 0.9; }
+
+    .main {
+      flex: 1;
+      margin-left: 260px;
+      padding: 2rem 0;
+    }
+    .top-bar {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .page-title {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+    }
+    .stat-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+    }
+    .stat-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    .stat-number {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+      background: linear-gradient(135deg, var(--primary), #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.1;
+    }
+    .chart-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .chart-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .chart-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 2rem;
+      @media (max-width: 1024px) { grid-template-columns: 1fr; }
+    }
+    .chart-placeholder {
+      height: 350px;
+      background: linear-gradient(135deg, var(--primary-light), #ecfdf5);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(3rem, 10vw, 5rem);
+      color: var(--primary);
+      border: 2px dashed var(--border);
+    }
+    .path-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .path-item {
+      padding: 1.25rem;
+      background: rgba(255,255,255,0.5);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--success);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .path-item:hover {
+      background: white;
+      transform: translateX(4px);
+      box-shadow: var(--shadow);
+    }
+    .path-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+    .path-progress { font-weight: 600; opacity: 0.9; }
+
+    /* Mobile */
+    @media (max-width: 1024px) {
+      .sidebar { 
+        transform: translateX(-100%); 
+        transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .hamburger { 
+        display: flex; 
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 1rem;
+        border-radius: 50%;
+        transition: all 0.2s;
+      }
+      .hamburger:hover { background: rgba(0,0,0,0.1); }
+    }
+
+    /* Smooth Scrollbar */
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { 
+      background: rgba(0,0,0,0.2); 
+      border-radius: 2px; 
+    }
+
+    /* Focus States */
+    .nav-link:focus-visible, .stat-card:focus-visible, .path-item:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h1 style="font-family: 'Space Grotesk'; font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.02em; color: white; text-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+        Master Learning
+      </h1>
+      <p style="font-size: clamp(1.125rem, 3vw, 1.5rem); opacity: 0.95; margin-bottom: 3rem; line-height: 1.6;">
+        AI-powered personalized paths, progress tracking, skill gap analysis
+      </p>
+      <a href="#app" class="cta-button" style="font-size: 1.125rem;">
+        <span>🚀 Generate Path</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="app-layout" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-section">
+        <div class="logo">
+          <div class="logo-icon">🚀</div>
+          <div>
+            <h1>LearnPath</h1>
+            <p class="logo-tag">AI Learning Hub</p>
+          </div>
+        </div>
+        <div style="padding: 1.25rem; background: rgba(255,255,255,0.1); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.2); margin-top: 1.5rem;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="profile-avatar" style="background: linear-gradient(135deg, var(--primary), var(--success)); font-size: 0.875rem;">N</div>
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.25rem;">Nithya</div>
+              <div style="font-size: 0.75rem; opacity: 0.8;">Premium Member</div>
+            </div>
+            <button style="margin-left: auto; background: none; border: none; color: white; font-size: 1.125rem; cursor: pointer; padding: 0.25rem; border-radius: 50%; opacity: 0.7; transition: opacity 0.2s;">↩</button>
+          </div>
+        </div>
+      </div>
+
+      <nav>
+        <!-- Overview -->
+        <div class="nav-section">
+          <div class="section-header">Overview</div>
+          <div class="nav-link active">
+            <span class="nav-icon">📊</span>
+            Dashboard
+          </div>
+        </div>
+
+        <!-- Library -->
+        <div class="nav-section">
+          <div class="section-header">Library</div>
+          <div class="nav-link">
+            <span class="nav-icon">📚</span>
+            Learning Resources
+          </div>
+        </div>
+
+        <!-- AI Features -->
+        <div class="nav-section">
+          <div class="section-header">AI Features</div>
+          <div class="nav-link">
+            <span class="nav-icon">⚡</span>
+            AI Path Generator
+          </div>
+          <div class="nav-link">
+            <span class="nav-icon">🎯</span>
+            Skill Gap Analysis
+          </div>
+          <div class="nav-link">
+            <span class="nav-icon">💬</span>
+            AI Doubt Solver
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="nav-section">
+          <div class="nav-link">
+            <span class="nav-icon">🗂</span>
+            My Learning Paths <span style="margin-left: auto; background: var(--warning); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">1</span>
+          </div>
+          <div class="nav-link">
+            <span class="nav-icon">🚀</span>
+            Projects
+          </div>
+        </div>
+
+        <!-- Account -->
+        <div class="nav-section">
+          <div class="section-header">Account</div>
+          <div class="nav-link">
+            <span class="nav-icon">👤</span>
+            Profile & Account
+          </div>
+          <div class="nav-link">
+            <span class="nav-icon">⚙</span>
+            Settings
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Topbar -->
+      <div class="top-bar">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <button class="hamburger" style="font-size: 1.5rem; padding: 0.75rem; border-radius: 50%; background: rgba(0,0,0,0.05); border: none; cursor: pointer;">☰</button>
+            <div class="page-title">Dashboard</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button style="padding: 0.75rem 1.5rem; border: 1px solid var(--border); border-radius: 12px; background: white; cursor: pointer; font-weight: 500;">Help Center</button>
+            <div class="profile-avatar" style="font-size: 0.875rem; cursor: pointer;">N</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+          <div class="stat-card">
+            <div style="font-size: 3rem; opacity: 0.1; margin-bottom: 1rem;">🗂</div>
+            <div style="font-size: 3.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; color: var(--primary);">12</div>
+            <div style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7;">Paths Created</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size: 3rem; opacity: 0.1; margin-bottom: 1rem;">⚡</div>
+            <div style="font-size: 3.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; color: var(--warning);">8</div>
+            <div style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7;">In Progress</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size: 3rem; opacity: 0.1; margin-bottom: 1rem;">✅</div>
+            <div style="font-size: 3.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; color: var(--success);">4</div>
+            <div style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7;">Completed</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.75rem; margin: 0;">Learning Progress</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 420px; gap: 2.5rem;">
+            <div style="height: 400px; background: linear-gradient(135deg, var(--primary-light), rgba(16,185,129,0.1)); border-radius: var(--radius); border: 2px dashed var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+              <div style="font-size: 5rem; margin-bottom: 1rem;">📈</div>
+              <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">Progress Chart</div>
+              <div style="opacity: 0.7;">Comprehensive learning analytics</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: var(--radius); border-left: 4px solid var(--success); cursor: pointer; transition: all 0.2s;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px rgba(16,185,129,0.2);"></div>
+                  <div>
+                    <div style="font-weight: 600;">Web Development</div>
+                    <div style="font-size: 0.875rem; opacity: 0.8;">12 weeks remaining</div>
+                  </div>
+                </div>
+                <div style="font-weight: 600; opacity: 0.9;">8/12</div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: var(--radius); border-left: 4px solid var(--warning); cursor: pointer; transition: all 0.2s;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 0 3px rgba(245,158,11,0.2);"></div>
+                  <div>
+                    <div style="font-weight: 600;">React Native</div>
+                    <div style="font-size: 0.875rem; opacity: 0.8;">8 weeks remaining</div>
+                  </div>
+                </div>
+                <div style="font-weight: 600; opacity: 0.9;">5/10</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelector('.cta-button').onclick = (e) => {
+      e.preventDefault();
+      document.querySelector('#app').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    document.querySelector('.hamburger')?.onclick = () => {
+      document.querySelector('.sidebar').classList.toggle('open');
+    };
+
+    // Close sidebar on nav click (mobile)
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.onclick = () => {
+        document.querySelector('.sidebar').classList.remove('open');
+      };
+    });
+  </script>
+</body>
+</html>
